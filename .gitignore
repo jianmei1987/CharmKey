@@ -1,0 +1,8 @@
+.DS_Store
+build/
+.build/
+server/.env
+server/data/
+server/releases/
+*.xcuserstate
+xcuserdata/

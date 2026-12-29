@@ -1,0 +1,10 @@
+{
+  "name": "charmkey-proxy-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lightweight backend proxy server for CharmKey iOS High-EQ Keyboard (API Key safe on server, Vision OCR + Multimodal LLM + Demo Engine)",
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node test_api.mjs"
+  }
+}

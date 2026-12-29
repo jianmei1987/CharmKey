@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CharmKey v2 · 千人千面高情商 iOS 输入法模拟器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">✨</span>
+        <div>
+          <h1>CharmKey v2 · 千人千面高情商 iOS 输入法</h1>
+          <p>按人持久记录聊天历史 + 自动沉淀记忆点 + 针对每个人的专属画风量身回复</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="./download" class="btn-chip primary-chip" style="text-decoration:none;">📲 iPhone 下载安装中心</a>
+        <div id="serverBadge" class="server-badge">连接后端中...</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: iPhone 16 Pro Simulator -->
+      <section class="phone-stage">
+        <div class="iphone-frame" id="iphoneFrame">
+          <div class="screenshot-flash" id="screenshotFlash"></div>
+
+          <!-- Dynamic Island & Status Bar -->
+          <div class="status-bar">
+            <span class="time">23:18</span>
+            <div class="dynamic-island" id="dynamicIsland">
+              <span class="island-dot"></span>
+              <span class="island-text" id="islandText">CharmKey 就绪</span>
+            </div>
+            <span class="signals">5G 🔋</span>
+          </div>
+
+          <!-- WeChat Header -->
+          <div class="wechat-nav">
+            <span class="nav-back">‹ 微信</span>
+            <div class="nav-title">
+              <strong id="chatContactName">小鹿</strong>
+              <span id="chatStagePill" class="nav-sub">🔥 暧昧升温 · 3条记忆</span>
+            </div>
+            <span class="nav-more">···</span>
+          </div>
+
+          <!-- WeChat Messages -->
+          <div class="chat-stream" id="chatStream"></div>
+
+          <!-- WeChat Input Bar -->
+          <div class="wechat-input-bar">
+            <span class="wx-icon">🎙</span>
+            <input
+              type="text"
+              id="wechatInput"
+              class="wx-input"
+              placeholder="点击下方 CharmKey 高情商回复一键上屏..."
+            />
+            <button id="wechatSendBtn" class="wx-send-btn">发送</button>
+          </div>
+
+          <!-- CharmKey iOS Custom Keyboard Extension -->
+          <div class="keyboard-ext">
+            <div class="kb-insight-row">
+              <div class="kb-insight-left">
+                <span class="kb-contact" id="kbContact">✨ 小鹿</span>
+                <span class="kb-sep">·</span>
+                <span class="kb-mood" id="kbMood">深夜卸防 · 细节共鸣</span>
+              </div>
+              <div class="kb-insight-actions">
+                <span class="kb-temp" id="kbTemp">88°</span>
+                <button class="kb-pill-btn" id="kbIntensityBtn" title="切换暧昧推拉强度">拉扯 Lv.3</button>
+                <button class="kb-icon-btn" id="kbRefreshBtn" title="重新生成">↻</button>
+              </div>
+            </div>
+
+            <div class="kb-persona-strip" id="personaStrip"></div>
+
+            <div class="kb-suggestions" id="suggestionsList"></div>
+
+            <div class="kb-bottom-bar">
+              <button class="kb-util-btn" id="globeBtn" title="切换系统键盘">🌐</button>
+              <div class="kb-emoji-group" id="quickEmojiBar">
+                <button data-emoji="😏">😏</button>
+                <button data-emoji="🤭">🤭</button>
+                <button data-emoji="🥹">🥹</button>
+                <button data-emoji="✨">✨</button>
+                <button data-emoji="🫶">🫶</button>
+              </div>
+              <button class="kb-util-btn" id="backspaceBtn" title="退格">⌫</button>
+              <button class="kb-send-key" id="kbSendBtn">发送</button>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </section>
+
+      <!-- Right: Per-Person Memory & Wingman Controls -->
+      <aside class="control-panel">
+        <div class="card highlight-card">
+          <div class="card-header-row">
+            <h2>👥 心动对象库（按人独立记忆 + 专属聊天画风）</h2>
+            <button id="toggleNewProfileBtn" class="btn-chip">+ 新增女生</button>
+          </div>
+          <div class="profile-grid" id="profileGrid"></div>
+
+          <!-- Inline New Profile Form -->
+          <div id="newProfileForm" class="subform hidden">
+            <div class="form-row">
+              <input type="text" id="newNickname" placeholder="她的昵称/微信备注（如：林林）" />
+              <select id="newStage">
+                <option value="just_met">✨ 初识破冰</option>
+                <option value="playful_banter" selected>😏 轻松拉扯</option>
+                <option value="flirting_warmup">🔥 暧昧升温</option>
+                <option value="asking_out">🍷 顺势邀约</option>
+                <option value="comforting">🫶 哄人化解</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <select id="newPreferredPersona">
+                <option value="humorous_tease">推荐风格：幽默拉扯</option>
+                <option value="warm_empathy">推荐风格：温柔共情</option>
+                <option value="push_pull">推荐风格：欲擒故纵</option>
+                <option value="sweet_flirt">推荐风格：嘴甜反撩</option>
+                <option value="smooth_invite">推荐风格：顺势邀约</option>
+                <option value="ice_breaker">推荐风格：高分破冰</option>
+              </select>
+              <input type="text" id="newInterests" placeholder="兴趣爱好（逗号分隔，如：咖啡,看展）" />
+            </div>
+            <input type="text" id="newHerVibe" placeholder="她的性格画风（如：外向毒舌型 · 吃幽默反杀 / 慢热文艺型 · 吃温柔细节）" />
+            <div class="action-row compact">
+              <button id="createProfileConfirmBtn" class="btn-primary">创建并持久化档案</button>
+              <button id="cancelNewProfileBtn" class="btn-secondary">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>🎨 她的专属攻略风格 & 长期记忆</h2>
+            <button id="saveStyleBtn" class="btn-chip primary-chip">💾 保存风格到云端</button>
+          </div>
+          <div class="style-editor">
+            <div class="form-row">
+              <label class="field">
+                <span>关系阶段</span>
+                <select id="editStage">
+                  <option value="just_met">✨ 初识破冰</option>
+                  <option value="playful_banter">😏 轻松拉扯</option>
+                  <option value="flirting_warmup">🔥 暧昧升温</option>
+                  <option value="asking_out">🍷 顺势邀约</option>
+                  <option value="comforting">🫶 哄人化解</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>专属主打风格</span>
+                <select id="editPersona">
+                  <option value="humorous_tease">幽默拉扯</option>
+                  <option value="warm_empathy">温柔共情</option>
+                  <option value="push_pull">欲擒故纵</option>
+                  <option value="sweet_flirt">嘴甜反撩</option>
+                  <option value="smooth_invite">顺势邀约</option>
+                  <option value="ice_breaker">高分破冰</option>
+                </select>
+              </label>
+              <label class="field narrow">
+                <span>拉扯强度</span>
+                <select id="editIntensity">
+                  <option value="1">Lv.1 克制</option>
+                  <option value="2">Lv.2 温和</option>
+                  <option value="3">Lv.3 拉扯</option>
+                  <option value="4">Lv.4 暧昧</option>
+                  <option value="5">Lv.5 高张力</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>她的画风特征</span>
+              <input type="text" id="editHerVibe" />
+            </label>
+            <label class="field">
+              <span>针对她的回复准则</span>
+              <input type="text" id="editToneGuide" />
+            </label>
+            <div class="form-row">
+              <label class="field">
+                <span>雷区（逗号分隔）</span>
+                <input type="text" id="editTaboos" />
+              </label>
+              <label class="field">
+                <span>兴趣标签（逗号分隔）</span>
+                <input type="text" id="editInterests" />
+              </label>
+            </div>
+            <div class="memory-box">
+              <span class="memory-label">🧠 已沉淀的长期记忆点（截屏/聊天自动提取）：</span>
+              <div id="memoryChips" class="memory-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📸 轻点背面截屏识图 & 自定义对话测试</h2>
+          <div class="action-row compact">
+            <button id="backTapBtn" class="btn-primary">📱 模拟轻点背面截屏识图</button>
+            <label class="btn-secondary upload-label">
+              🖼️ 上传聊天截图
+              <input type="file" id="screenshotFileInput" accept="image/*" hidden />
+            </label>
+            <button id="clearHistoryBtn" class="btn-secondary">🗑 清空此人记录</button>
+          </div>
+          <div id="uploadPreviewWrap" class="upload-preview hidden">
+            <img id="uploadPreviewImg" alt="Uploaded screenshot preview" />
+            <span id="uploadStatusText" class="muted">已上传截屏</span>
+          </div>
+          <div class="custom-her-row">
+            <input type="text" id="customHerInput" placeholder="模拟她发一句任意消息（自动记入她的专属历史并生成回复）..." />
+            <button id="sendAsHerBtn" class="btn-secondary">她发这条 + 识图</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🧠 她的潜台词雷达（基于完整历史记忆）</h2>
+          <div class="radar-header">
+            <div>
+              <div class="radar-mood" id="radarMood">深夜卸防 · 细节共鸣</div>
+              <div class="radar-summary" id="radarSummary">已关联她的历史聊天记录与专属画风。</div>
+            </div>
+            <div class="temp-ring">
+              <span id="radarTemp">88°</span>
+              <small>好感温度</small>
+            </div>
+          </div>
+          <div class="advice-list">
+            <div class="advice-item do">✅ <strong>专属建议：</strong><span id="radarDo">语气温柔松弛</span></div>
+            <div class="advice-item dont">⚠️ <strong>专属避雷：</strong><span id="radarDont">忌油腻说教</span></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

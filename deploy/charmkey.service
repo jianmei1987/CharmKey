@@ -1,0 +1,16 @@
+[Unit]
+Description=CharmKey High-EQ iOS Keyboard Proxy & Per-Person Memory Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/charmkey/server
+ExecStart=/usr/bin/node /opt/charmkey/server/index.mjs
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=PORT=8787
+
+[Install]
+WantedBy=multi-user.target

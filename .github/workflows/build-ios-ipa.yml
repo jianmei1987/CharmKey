@@ -1,0 +1,58 @@
+name: Build CharmKey iOS IPA (Free Apple ID / Sideloadly)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'CharmKeyCore/**'
+      - 'CharmKeyIOS/**'
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Build CharmKeyApp & CharmKeyKeyboard (Unsigned Release IPA)
+        run: |
+          mkdir -p build/Payload
+          xcodebuild \
+            -project CharmKeyIOS/CharmKey.xcodeproj \
+            -scheme CharmKeyApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+          APP_PATH="$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 2 -name 'CharmKeyApp.app' | head -n 1)"
+          cp -R "$APP_PATH" build/Payload/
+          cd build && zip -qry CharmKey-unsigned.ipa Payload
+          ls -lh CharmKey-unsigned.ipa
+
+      - name: Upload IPA Artifact to GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: CharmKey-unsigned-ipa
+          path: build/CharmKey-unsigned.ipa
+
+      - name: Publish IPA to Cloud Download Page (118.25.44.163)
+        if: ${{ vars.CHARMKEY_CLOUD_URL != '' }}
+        env:
+          CLOUD_URL: ${{ vars.CHARMKEY_CLOUD_URL }}
+          CLOUD_TOKEN: ${{ secrets.CHARMKEY_SERVER_TOKEN }}
+        run: |
+          curl -fsS -X POST "${CLOUD_URL}/api/v1/releases/upload" \
+            -H "Authorization: Bearer ${CLOUD_TOKEN}" \
+            -H "X-Release-Filename: CharmKey-unsigned.ipa" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary "@build/CharmKey-unsigned.ipa"

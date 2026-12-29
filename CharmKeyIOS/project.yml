@@ -1,0 +1,44 @@
+name: CharmKey
+options:
+  bundleIdPrefix: com.charmkey
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+
+packages:
+  CharmKeyCore:
+    path: ../CharmKeyCore
+
+targets:
+  CharmKeyApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: CharmKeyApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charmkey.app
+        INFOPLIST_FILE: CharmKeyApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CharmKeyApp/CharmKeyApp.entitlements
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - package: CharmKeyCore
+      - target: CharmKeyKeyboard
+        embed: true
+
+  CharmKeyKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CharmKeyKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.charmkey.app.keyboard
+        INFOPLIST_FILE: CharmKeyKeyboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CharmKeyKeyboard/CharmKeyKeyboard.entitlements
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: CharmKeyCore

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CharmKey iOS 下载与免费 Apple ID 安装中心</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .dl-shell { max-width: 880px; margin: 0 auto; padding: 28px 20px 60px; }
+    .dl-hero { background: linear-gradient(135deg, rgba(245,87,138,0.18), rgba(143,91,255,0.16)); border: 1px solid rgba(245,87,138,0.35); border-radius: 22px; padding: 26px; margin-bottom: 20px; }
+    .dl-hero h1 { font-size: 24px; margin-bottom: 8px; }
+    .dl-hero p { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+    .dl-box { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .dl-box h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .dl-meta { font-size: 12px; color: var(--muted); line-height: 1.5; word-break: break-all; }
+    .dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 11px 16px; border-radius: 12px; border: none; cursor: pointer; }
+    .dl-btn-primary { background: linear-gradient(135deg, #ff588d, #9b5de5); color: #fff; box-shadow: 0 8px 20px rgba(245,87,138,0.3); }
+    .dl-btn-secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .dl-btn-disabled { background: rgba(255,255,255,0.06); color: #64748b; pointer-events: none; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .step-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; line-height: 1.6; color: #e2e8f0; }
+    .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .code-line { background: #090b10; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #f8fafc; overflow-x: auto; }
+    .badge-ok { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .badge-wait { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+    .back-link { color: #ff80ab; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="dl-shell">
+    <a href="./" class="back-link">← 返回 CharmKey 在线互动模拟器</a>
+
+    <section class="dl-hero">
+      <h1>📲 CharmKey iOS 免费 Apple ID 安装与下载中心</h1>
+      <p>
+        已专门针对 <strong>免费个人 Apple ID</strong> 移除 <code>App Groups</code> 权限限制，改为通过你的云服务器
+        <code>http://118.25.44.163/charmkey</code> 实时同步「轻点背面截屏识图」与「高情商键盘回复」，零付费开发者账号也能直接安装到真机！
+      </p>
+    </section>
+
+    <div class="dl-grid">
+      <div class="dl-box">
+        <h3>📦 1. 下载未签名 IPA 安装包（配合 Sideloadly / AltStore）</h3>
+        <div id="ipaStatus"><span class="badge-wait">检测云端构建产物中...</span></div>
+        <div id="ipaMeta" class="dl-meta"></div>
+        <a id="ipaDownloadBtn" href="#" class="dl-btn dl-btn-disabled">等待首次 IPA 上传</a>
+      </div>
+
+      <div class="dl-box">
+        <h3>🛠️ 2. 下载完整 Xcode iOS 源码包（免费 Apple ID 直装）</h3>
+        <div id="srcStatus"><span class="badge-wait">检测源码归档中...</span></div>
+        <div id="srcMeta" class="dl-meta"></div>
+        <a id="srcDownloadBtn" href="#" class="dl-btn dl-btn-disabled">加载中...</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>🚀 方式 1：免装 50GB Xcode！用 GitHub Actions 免费云端编译 IPA + Sideloadly 装进 iPhone</h2>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div>将 <code>CharmKey</code> 目录推送到你的任意 GitHub 仓库（公开或私有均可），已内置 <code>.github/workflows/build-ios-ipa.yml</code>（使用 GitHub 免费 <code>macos-15</code> Xcode 编译机）。</div></li>
+        <li><span class="step-num">2</span><div>在 GitHub 仓库触发 <strong>Build CharmKey iOS IPA</strong>，约 3 分钟自动产出 <code>CharmKey-unsigned.ipa</code> 并自动上传回本页面（上方按钮立刻变亮可下载）。</div></li>
+        <li><span class="step-num">3</span><div>在 Mac 或 Windows 安装免费工具 <strong>Sideloadly</strong>，把下载的 <code>CharmKey-unsigned.ipa</code> 拖进去，填你的免费 Apple ID，一键签名装进 iPhone！</div></li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>💻 方式 2：Mac 装好 Xcode 后一键打包并自动发布到本下载页</h2>
+      <p class="muted" style="margin-bottom:10px;">在 Mac App Store 安装完 Xcode 后，直接运行项目自带的一键脚本即可编译并上传 <code>CharmKey-unsigned.ipa</code> 到云端：</p>
+      <div class="code-line">cd CharmKey && ./scripts/build_ipa_mac.sh</div>
+      <p class="muted" style="margin-top:10px;">或者直接双击打开 <code>CharmKeyIOS/CharmKey.xcodeproj</code> → 两个 Target 都选你的免费 Apple ID → 插数据线按 <code>⌘+R</code> 直装真机（已免 App Group，不会报权限错）。</p>
+    </div>
+
+    <div class="card">
+      <h2>📱 装上 iPhone 后的 30 秒必做设置</h2>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>信任证书：</strong>设置 → 通用 → VPN与设备管理 → 信任你的 Apple ID。</div></li>
+        <li><span class="step-num">2</span><div><strong>开启高情商键盘：</strong>设置 → 通用 → 键盘 → 键盘 → 添加新键盘 → <strong>CharmKey</strong> → 点进去开启 <strong>允许完全访问</strong>。</div></li>
+        <li><span class="step-num">3</span><div><strong>绑定轻点背面：</strong>快捷指令 App 新建「高情商识图」（动作1：截屏 → 动作2：CharmKey 分析聊天截屏）→ 设置 → 辅助功能 → 触控 → 轻点背面 → 轻点两下 → 选中「高情商识图」。</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <script type="module">
+    const API_BASE = new URL('.', window.location.href).href.replace(/\/$/, '');
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let idx = 0, val = bytes;
+      while (val >= 1024 && idx < units.length - 1) { val /= 1024; idx++; }
+      return `${val.toFixed(2)} ${units[idx]}`;
+    }
+
+    async function loadReleases() {
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/releases/latest`);
+        const data = await res.json();
+
+        const ipaStatus = document.getElementById('ipaStatus');
+        const ipaMeta = document.getElementById('ipaMeta');
+        const ipaBtn = document.getElementById('ipaDownloadBtn');
+
+        if (data.latestIpa) {
+          ipaStatus.innerHTML = '<span class="badge-ok">✅ 已就绪 · 可立即下载</span>';
+          ipaMeta.textContent = `文件：${data.latestIpa.filename} · 大小：${formatBytes(data.latestIpa.sizeBytes)} · 更新：${new Date(data.latestIpa.updatedAt).toLocaleString('zh-CN')}`;
+          ipaBtn.href = `${API_BASE}/releases/${encodeURIComponent(data.latestIpa.filename)}`;
+          ipaBtn.textContent = `⬇️ 下载 ${data.latestIpa.filename}`;
+          ipaBtn.className = 'dl-btn dl-btn-primary';
+        } else {
+          ipaStatus.innerHTML = '<span class="badge-wait">⏳ 尚未上传 IPA（待 Xcode / GitHub Actions 首次编译）</span>';
+          ipaMeta.textContent = '推送仓库触发 GitHub Actions 或在装有 Xcode 的 Mac 运行 ./scripts/build_ipa_mac.sh 后，此处自动开放 IPA 下载。';
+        }
+
+        const srcStatus = document.getElementById('srcStatus');
+        const srcMeta = document.getElementById('srcMeta');
+        const srcBtn = document.getElementById('srcDownloadBtn');
+
+        if (data.latestSource) {
+          srcStatus.innerHTML = '<span class="badge-ok">✅ 免 App Group 源码已就绪</span>';
+          srcMeta.textContent = `文件：${data.latestSource.filename} · 大小：${formatBytes(data.latestSource.sizeBytes)} · 更新：${new Date(data.latestSource.updatedAt).toLocaleString('zh-CN')}`;
+          srcBtn.href = `${API_BASE}/releases/${encodeURIComponent(data.latestSource.filename)}`;
+          srcBtn.textContent = `⬇️ 下载 ${data.latestSource.filename}`;
+          srcBtn.className = 'dl-btn dl-btn-secondary';
+        }
+      } catch (e) {
+        document.getElementById('ipaMeta').textContent = '加载失败：' + e.message;
+      }
+    }
+    loadReleases();
+  </script>
+</body>
+</html>

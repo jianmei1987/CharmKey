@@ -1,0 +1,401 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* CharmKeyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000001 /* CharmKeyApp.swift */; };
+		A10000020000000000000001 /* ScreenshotOCRService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000001 /* ScreenshotOCRService.swift */; };
+		A10000030000000000000001 /* AnalyzeChatScreenshotIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000030000000000000001 /* AnalyzeChatScreenshotIntent.swift */; };
+		A10000040000000000000001 /* CharmKeyAppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000040000000000000001 /* CharmKeyAppViewModel.swift */; };
+		A10000050000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000050000000000000001 /* ContentView.swift */; };
+		A10000060000000000000001 /* ScreenshotStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000060000000000000001 /* ScreenshotStudioView.swift */; };
+		A10000070000000000000001 /* BackTapSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000070000000000000001 /* BackTapSetupView.swift */; };
+		A10000080000000000000001 /* CrushProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000080000000000000001 /* CrushProfilesView.swift */; };
+		A10000090000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000090000000000000001 /* SettingsView.swift */; };
+		A10000100000000000000001 /* CharmKeyCore in Frameworks */ = {isa = PBXBuildFile; productRef = P10000010000000000000001 /* CharmKeyCore */; };
+		A10000110000000000000001 /* CharmKeyKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* CharmKeyKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A20000010000000000000001 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000001 /* KeyboardViewController.swift */; };
+		A20000020000000000000001 /* KeyboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000020000000000000001 /* KeyboardViewModel.swift */; };
+		A20000030000000000000001 /* CharmKeyKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000030000000000000001 /* CharmKeyKeyboardView.swift */; };
+		A20000040000000000000001 /* CharmKeyCore in Frameworks */ = {isa = PBXBuildFile; productRef = P10000020000000000000001 /* CharmKeyCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D10000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = R10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T20000010000000000000001;
+			remoteInfo = CharmKeyKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C10000010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000110000000000000001 /* CharmKeyKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* CharmKeyApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CharmKeyApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000010000000000000001 /* CharmKeyKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CharmKeyKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000010000000000000001 /* CharmKeyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharmKeyApp.swift; sourceTree = "<group>"; };
+		F10000020000000000000001 /* ScreenshotOCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/ScreenshotOCRService.swift; sourceTree = "<group>"; };
+		F10000030000000000000001 /* AnalyzeChatScreenshotIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents/AnalyzeChatScreenshotIntent.swift; sourceTree = "<group>"; };
+		F10000040000000000000001 /* CharmKeyAppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/CharmKeyAppViewModel.swift; sourceTree = "<group>"; };
+		F10000050000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ContentView.swift; sourceTree = "<group>"; };
+		F10000060000000000000001 /* ScreenshotStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ScreenshotStudioView.swift; sourceTree = "<group>"; };
+		F10000070000000000000001 /* BackTapSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/BackTapSetupView.swift; sourceTree = "<group>"; };
+		F10000080000000000000001 /* CrushProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/CrushProfilesView.swift; sourceTree = "<group>"; };
+		F10000090000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		F10000100000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F10000110000000000000001 /* CharmKeyApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CharmKeyApp.entitlements; sourceTree = "<group>"; };
+		F20000010000000000000001 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		F20000020000000000000001 /* KeyboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewModel.swift; sourceTree = "<group>"; };
+		F20000030000000000000001 /* CharmKeyKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharmKeyKeyboardView.swift; sourceTree = "<group>"; };
+		F20000040000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F20000050000000000000001 /* CharmKeyKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CharmKeyKeyboard.entitlements; sourceTree = "<group>"; };
+		F30000010000000000000001 /* CharmKeyCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = CharmKeyCore; path = ../CharmKeyCore; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000100000000000000001 /* CharmKeyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E20000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000040000000000000001 /* CharmKeyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000010000000000000001 /* CharmKeyApp */,
+				G20000010000000000000001 /* CharmKeyKeyboard */,
+				F30000010000000000000001 /* CharmKeyCore */,
+				G30000010000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000010000000000000001 /* CharmKeyApp */ = {
+			isa = PBXGroup;
+			children = (
+				F10000010000000000000001 /* CharmKeyApp.swift */,
+				F10000020000000000000001 /* ScreenshotOCRService.swift */,
+				F10000030000000000000001 /* AnalyzeChatScreenshotIntent.swift */,
+				F10000040000000000000001 /* CharmKeyAppViewModel.swift */,
+				F10000050000000000000001 /* ContentView.swift */,
+				F10000060000000000000001 /* ScreenshotStudioView.swift */,
+				F10000070000000000000001 /* BackTapSetupView.swift */,
+				F10000080000000000000001 /* CrushProfilesView.swift */,
+				F10000090000000000000001 /* SettingsView.swift */,
+				F10000100000000000000001 /* Info.plist */,
+				F10000110000000000000001 /* CharmKeyApp.entitlements */,
+			);
+			path = CharmKeyApp;
+			sourceTree = "<group>";
+		};
+		G20000010000000000000001 /* CharmKeyKeyboard */ = {
+			isa = PBXGroup;
+			children = (
+				F20000010000000000000001 /* KeyboardViewController.swift */,
+				F20000020000000000000001 /* KeyboardViewModel.swift */,
+				F20000030000000000000001 /* CharmKeyKeyboardView.swift */,
+				F20000040000000000000001 /* Info.plist */,
+				F20000050000000000000001 /* CharmKeyKeyboard.entitlements */,
+			);
+			path = CharmKeyKeyboard;
+			sourceTree = "<group>";
+		};
+		G30000010000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* CharmKeyApp.app */,
+				B20000010000000000000001 /* CharmKeyKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T10000010000000000000001 /* CharmKeyApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000010000000000000001 /* Build configuration list for PBXNativeTarget "CharmKeyApp" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				E10000010000000000000001 /* Frameworks */,
+				C10000010000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D20000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = CharmKeyApp;
+			packageProductDependencies = (
+				P10000010000000000000001 /* CharmKeyCore */,
+			);
+			productName = CharmKeyApp;
+			productReference = B10000010000000000000001 /* CharmKeyApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		T20000010000000000000001 /* CharmKeyKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L20000010000000000000001 /* Build configuration list for PBXNativeTarget "CharmKeyKeyboard" */;
+			buildPhases = (
+				S20000010000000000000001 /* Sources */,
+				E20000010000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CharmKeyKeyboard;
+			packageProductDependencies = (
+				P10000020000000000000001 /* CharmKeyCore */,
+			);
+			productName = CharmKeyKeyboard;
+			productReference = B20000010000000000000001 /* CharmKeyKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		R10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = L00000010000000000000001 /* Build configuration list for PBXProject "CharmKey" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh-Hans;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh-Hans,
+				Base,
+			);
+			mainGroup = G00000010000000000000001;
+			packageReferences = (
+				X10000010000000000000001 /* XCLocalSwiftPackageReference "../CharmKeyCore" */,
+			);
+			productRefGroup = G30000010000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T10000010000000000000001 /* CharmKeyApp */,
+				T20000010000000000000001 /* CharmKeyKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* CharmKeyApp.swift in Sources */,
+				A10000020000000000000001 /* ScreenshotOCRService.swift in Sources */,
+				A10000030000000000000001 /* AnalyzeChatScreenshotIntent.swift in Sources */,
+				A10000040000000000000001 /* CharmKeyAppViewModel.swift in Sources */,
+				A10000050000000000000001 /* ContentView.swift in Sources */,
+				A10000060000000000000001 /* ScreenshotStudioView.swift in Sources */,
+				A10000070000000000000001 /* BackTapSetupView.swift in Sources */,
+				A10000080000000000000001 /* CrushProfilesView.swift in Sources */,
+				A10000090000000000000001 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		S20000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000010000000000000001 /* KeyboardViewController.swift in Sources */,
+				A20000020000000000000001 /* KeyboardViewModel.swift in Sources */,
+				A20000030000000000000001 /* CharmKeyKeyboardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T20000010000000000000001 /* CharmKeyKeyboard */;
+			targetProxy = D10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BC0000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BC0000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BC1000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CharmKeyApp/CharmKeyApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CharmKeyApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.charmkey.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		BC1000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = CharmKeyApp/CharmKeyApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CharmKeyApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.charmkey.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		BC2000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = CharmKeyKeyboard/CharmKeyKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CharmKeyKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.charmkey.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		BC2000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = CharmKeyKeyboard/CharmKeyKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CharmKeyKeyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.charmkey.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L00000010000000000000001 /* Build configuration list for PBXProject "CharmKey" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC0000010000000000000001 /* Debug */,
+				BC0000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L10000010000000000000001 /* Build configuration list for PBXNativeTarget "CharmKeyApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC1000010000000000000001 /* Debug */,
+				BC1000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		L20000010000000000000001 /* Build configuration list for PBXNativeTarget "CharmKeyKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC2000010000000000000001 /* Debug */,
+				BC2000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		X10000010000000000000001 /* XCLocalSwiftPackageReference "../CharmKeyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CharmKeyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P10000010000000000000001 /* CharmKeyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = X10000010000000000000001 /* XCLocalSwiftPackageReference "../CharmKeyCore" */;
+			productName = CharmKeyCore;
+		};
+		P10000020000000000000001 /* CharmKeyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = X10000010000000000000001 /* XCLocalSwiftPackageReference "../CharmKeyCore" */;
+			productName = CharmKeyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = R10000010000000000000001 /* Project object */;
+}
