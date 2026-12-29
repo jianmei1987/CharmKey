@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
-    paths:
-      - 'CharmKeyCore/**'
-      - 'CharmKeyIOS/**'
+
+permissions:
+  contents: write
 
 jobs:
   build-unsigned-ipa:
@@ -35,6 +35,8 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
           APP_PATH="$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 2 -name 'CharmKeyApp.app' | head -n 1)"
+          echo "Built app bundle: $APP_PATH"
+          ls -la "$APP_PATH/PlugIns" || true
           cp -R "$APP_PATH" build/Payload/
           cd build && zip -qry CharmKey-unsigned.ipa Payload
           ls -lh CharmKey-unsigned.ipa
@@ -44,6 +46,18 @@ jobs:
         with:
           name: CharmKey-unsigned-ipa
           path: build/CharmKey-unsigned.ipa
+
+      - name: Publish Unsigned IPA to GitHub Release (latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest build/CharmKey-unsigned.ipa --clobber
+          else
+            gh release create latest build/CharmKey-unsigned.ipa \
+              --title "CharmKey iOS Latest Build (Free Apple ID)" \
+              --notes "Unsigned iOS IPA containing CharmKeyApp + CharmKeyKeyboard (no App Groups required). Install with Sideloadly or AltStore using a free Apple ID."
+          fi
 
       - name: Publish IPA to Cloud Download Page (118.25.44.163)
         if: ${{ vars.CHARMKEY_CLOUD_URL != '' }}
