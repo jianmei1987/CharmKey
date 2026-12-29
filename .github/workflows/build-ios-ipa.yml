@@ -8,16 +8,22 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: charmkey-ios-ipa
+  cancel-in-progress: true
+
 jobs:
   build-unsigned-ipa:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Select Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          ls -d /Applications/Xcode*.app
+          XCODE_APP="$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
           xcodebuild -version
 
       - name: Build CharmKeyApp & CharmKeyKeyboard (Unsigned Release IPA)
